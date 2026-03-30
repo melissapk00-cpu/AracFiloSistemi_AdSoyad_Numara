@@ -1,0 +1,125 @@
+﻿html
+@model AracFiloSistemi.Models.Arac
+
+@{
+    ViewData["Title"] = "Yeni Araç Ekle";
+}
+
+<h2>Yeni Araç Sisteme Ekle</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            
+            <div class="form-group mb-3">
+                <label asp-for="Plaka" class="fw-bold">Araç Plakası</label>
+                <input asp-for="Plaka" class="form-control" />
+            </div>
+            
+            <div class="row">
+                <div class="form-group col-md-6 mb-3">
+                    <label asp-for="Marka" class="fw-bold">Marka</label>
+                    <input asp-for="Marka" class="form-control" />
+                </div>
+                <div class="form-group col-md-6 mb-3">
+                    <label asp-for="Model" class="fw-bold">Model</label>
+                    <input asp-for="Model" class="form-control" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group col-md-6 mb-3">
+                    <label asp-for="Yil" class="fw-bold">Üretim Yılı</label>
+                    <input asp-for="Yil" class="form-control" type="number" />
+                </div>
+                <div class="form-group col-md-6 mb-3">
+                    <label asp-for="GunlukFiyat" class="fw-bold">Günlük Fiyat (₺)</label>
+                    <input asp-for="GunlukFiyat" class="form-control" type="number" />
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="GorselUrl" class="fw-bold">İnternetten Resim Adresi (GorselUrl)</label>
+                <input asp-for="GorselUrl" class="form-control" placeholder="https://..." />
+            </div>
+
+            <div class="form-group mb-4 form-check">
+                <label class="form-check-label text-danger fw-bold">
+                    <input class="form-check-input" asp-for="KiradaMi" /> Şu Anda Kirada Mı? (Müşteride mi?)
+                </label>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Kaydet" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary ms-2">Listeye Dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+```
+
+---
+
+### 3) `Edit.cshtml` (Araç güncelleme ekranı)
+
+```html
+model AracFiloSistemi.Models.Arac
+
+@{
+    ViewData["Title"] = "Araç Düzenle";
+}
+
+<h2>Araç Bilgilerini Düzenle</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="form-group mb-3">
+                <label asp-for="Plaka" class="fw-bold">Plaka</label>
+                <input asp-for="Plaka" class="form-control" />
+            </div>
+            
+            <div class="row">
+                <div class="form-group col-md-6 mb-3">
+                    <label asp-for="Marka" class="fw-bold">Marka</label>
+                    <input asp-for="Marka" class="form-control" />
+                </div>
+                <div class="form-group col-md-6 mb-3">
+                    <label asp-for="Model" class="fw-bold">Model</label>
+                    <input asp-for="Model" class="form-control" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group col-md-6 mb-3">
+                    <label asp-for="Yil" class="fw-bold">Yıl</label>
+                    <input asp-for="Yil" class="form-control" type="number" />
+                </div>
+                <div class="form-group col-md-6 mb-3">
+                    <label asp-for="GunlukFiyat" class="fw-bold">Günlük Fiyat</label>
+                    <input asp-for="GunlukFiyat" class="form-control" type="number" />
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="GorselUrl" class="fw-bold">Araç Resmi (URL)</label>
+                <input asp-for="GorselUrl" class="form-control" />
+            </div>
+
+            <div class="form-group mb-4 form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="KiradaMi" /> Kirada Mı?
+                </label>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Bİlgileri Güncelle" class="btn btn-warning" />
+                <a asp-action="Index" class="btn btn-secondary ms-2">İptal Et</a>
+            </div>
+        </form>
+    </div>
+</div>
